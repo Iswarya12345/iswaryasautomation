@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iswarya's Automation</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Iswarya's Auto">
+  <meta name="theme-color" content="#6C63FF">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+</head>
+<body>
+<div class="app">
+  <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">&#9776;</button>
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>Iswarya's Automation</h1>
+      <p>E2E Test Automation Suite</p>
+    </div>
+    <div class="nav">
+      <div class="nav-section">INPUTS</div>
+      <div class="nav-item active" data-page="upload" onclick="showPage('upload')">
+        <span class="nav-icon">&#128247;</span><span class="nav-text">Upload Inputs</span>
+      </div>
+      <div class="nav-section">TESTING</div>
+      <div class="nav-item" data-page="scripts" onclick="showPage('scripts')">
+        <span class="nav-icon">&#9749;</span><span class="nav-text">Java Scripts</span>
+      </div>
+      <div class="nav-item" data-page="runner" onclick="showPage('runner')">
+        <span class="nav-icon">&#9654;</span><span class="nav-text">Run E2E Tests</span>
+      </div>
+      <div class="nav-item" data-page="reports" onclick="showPage('reports')">
+        <span class="nav-icon">&#128202;</span><span class="nav-text">Reports</span>
+      </div>
+      <div class="nav-section">REGRESSION</div>
+      <div class="nav-item" data-page="regression" onclick="showPage('regression')">
+        <span class="nav-icon">&#128260;</span><span class="nav-text">Regression Tests</span>
+      </div>
+      <div class="nav-section">DOWNLOADS</div>
+      <div class="nav-item" data-page="manual" onclick="showPage('manual')">
+        <span class="nav-icon">&#128203;</span><span class="nav-text">Manual Test Cases</span>
+      </div>
+      <div class="nav-item" data-page="results" onclick="showPage('results')">
+        <span class="nav-icon">&#128196;</span><span class="nav-text">Test Result Docs</span>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="footer-info">
+        <span>Java + Selenium + Appium</span>
+        <span>TestNG + ExtentReports</span>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <h2 id="pageTitle">Upload Inputs</h2>
+      <div class="stats">
+        <span class="stat-badge stat-total" id="statInputs">Inputs: 0</span>
+        <span class="stat-badge stat-pass" id="statTests">Tests: 0</span>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+<input type="file" id="ssInput" multiple accept="image/*" style="display:none">
+<input type="file" id="flowInput" multiple accept=".xlsx,.csv,.json,.txt,.xml,.xls,.tsv,.md,.docx,.pdf" style="display:none">
+<input type="file" id="stepSSInput" multiple accept="image/*" style="display:none">
+<input type="file" id="archInput" multiple accept=".png,.jpg,.jpeg,.pdf,.docx,.doc,.txt,.md,.svg,.pptx" style="display:none">
+<input type="file" id="docInput" multiple accept=".pdf,.docx,.doc,.txt,.md,.xlsx,.csv,.pptx,.png,.jpg,.jpeg" style="display:none">
+<script src="testdata.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
+</body>
+</html>
